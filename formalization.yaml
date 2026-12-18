@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Integer-grid upper bound for distinct-distance subsets (Erdős Problem 1208, upper_bound)"
+  description: >-
+    For d ≥ 2 let F_d(n) be the least m such that every set of n points in
+    ℝ^d contains m points with pairwise distinct distances. Erdős Problem
+    1208 asks for the order of growth of F_d(n) for fixed d, which is open.
+    This entry proves formal-conjectures' Erdos1208.erdos_1208.upper_bound:
+    for every d ≥ 2, F_d(n) = O(n^{1/d}), with formal-conjectures'
+    definitions F, maxDistinctDistanceSubset, HasDistinctDistances and
+    PairwiseDistinctDistances. Method: the integer grid. With
+    m = ⌈n^{1/d}⌉, any n points of {0, …, m−1}^d have squared distances
+    that are natural numbers at most d·m², and on the ordered pairs of
+    distinct points of a distinct-distance subset S the squared distance is
+    at most 2-to-1, so |S|(|S| − 1) ≤ 2(d·m² + 1). This gives
+    F_d(n) ≤ 3d·m ≤ 6d·n^{1/d} for n ≥ 1. The result is classical (the
+    grid example recorded on erdosproblems.com/1208). As far as we know,
+    this is the first Lean proof of the formal-conjectures statement.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10"]
+
+sources:
+  - title: "Erdős Problem #1208"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/1208"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/1208"
+    relationship: formalizes
+    note: >-
+      The page records that the integer lattice gives F_d(n) ≪ n^{1/d},
+      which is the statement formalized here, and states the open question
+      of the order of growth of F_d(n), which this entry does not address.
+      The Lean proof follows the grid example.
+    author_endorsement: not-contacted
+  - title: "Néhány geometriai problémáról (On some geometrical problems)"
+    authors:
+      - "P. Erdős"
+    type: paper
+    location: "Mat. Lapok 8 (1957), 86–92"
+    relationship: background
+    note: >-
+      One of the sources of the problem, as cited by formal-conjectures
+      ([Er57b]). The paper itself was not read.
+    author_endorsement: not-contacted
+  - title: "A survey of problems in combinatorial number theory"
+    authors:
+      - "P. Erdős"
+    type: paper
+    location: "Ann. Discrete Math. 6 (1980), 89–115"
+    relationship: background
+    note: >-
+      One of the sources of the problem, as cited by formal-conjectures
+      ([Er80], p. 110). The paper itself was not read.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/d73607537dfd908c1958144d08991e4b885ad30b/FormalConjectures/ErdosProblems/1208.lean"
+    relationship: builds-on
+    note: >-
+      The theorem erdos_1208.upper_bound (without its category attribute)
+      and the definitions HasDistinctDistances, maxDistinctDistanceSubset and
+      F are copied verbatim from this file, added in pull request 4258, and
+      PairwiseDistinctDistances from
+      FormalConjecturesForMathlib/Geometry/Metric.lean at the same commit.
+      These parts are unchanged on main at
+      747e8ae5135dcbcf00a1092f13b6eceac30f0358 (2026-12-17).
+  - id: "https://github.com/cadamcat/distinct-distances-lean4"
+    relationship: independent
+    note: >-
+      Apache-2.0 formalization of the higher-dimensional distinct-distances
+      theorem, including an integer-grid construction of n points in ℝ^d
+      with O(n^{2/d}) distinct distances; together with a counting step it
+      also gives this statement. No code from it is used here.
+  - id: "https://github.com/rjwalters/lean-genius/blob/main/proofs/Proofs/Erdos1208Problem.lean"
+    relationship: independent
+    note: >-
+      Treats the planar case d = 2: proves a counting lemma for
+      distinct-distance sets and states the upper and lower bounds for
+      F_2(n) as axioms. No code from it is used here. As far as we know, no
+      Lean proof of formal-conjectures' erdos_1208.upper_bound existed
+      before this one: a search on 2026-12-18 of formal-conjectures main and
+      its open pull requests, the Palomar registry, plby/lean-proofs, Left to
+      Solve, and GitHub code and repository search found none.
+  - id: "https://github.com/tunaovul/erdos1208-distinct-distances-lean"
+    relationship: other
+    note: >-
+      The same proof on Lean v4.33.1, with Mathlib at the version
+      formal-conjectures commit 54914c8e pins and the definitions copied as
+      text. This entry is its port to Lean v4.35.0 and Mathlib alone; apart
+      from module headers and imports the text is unchanged.
+
+status:
+  scope: >-
+    Formalizes: for every natural number d with 2 ≤ d,
+    (fun n => (F d n : ℝ)) =O[atTop] fun n => (n : ℝ) ^ ((1 : ℝ) / (d : ℝ)),
+    with formal-conjectures' F. The open question of Erdős Problem 1208
+    (the order of growth of F_d(n)) is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Lean proof written in a research harness with a locked statement,
+        kernel-checked verification and standard axioms only. Blind attempt:
+        the agent was given only the statement file, without the literature
+        notes or the proof plan, in a copy of the workspace from which they
+        were removed. It reached a complete proof of 138 lines in about 22
+        minutes and two compile cycles. A second attempt, given a proof plan
+        and notes on related public code, was stopped when the blind attempt
+        succeeded; nothing from it is used here.
+      cost:
+        wall_time: "about 22 minutes"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        Statement only, no brief and no informal proof.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Race check for existing Lean proofs, drafting of the statement for
+        the human's approval, port of the proof to this Palomar layout (Lean
+        v4.35.0, Mathlib v4.35.0, module system, Mathlib-only Challenge) and
+        documentation.
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
+  notes: >-
+    No human wrote the Lean proof. The mathematics is classical (the
+    integer-grid example). The human maintainer chose the target and
+    approved the formal statement before any proving, after seeing it with
+    an English paraphrase and its edge cases. AI agents (Claude models)
+    wrote the proof, and the Lean kernel checked it.
+
+fidelity:
+  divergences: >-
+    None in the statement or the definitions: the theorem and the four
+    definitions are formal-conjectures' text verbatim, with the same names.
+    The theorem's @[category research solved, AMS 52] attribute is dropped,
+    because it needs formal-conjectures' tooling, and the upstream module
+    keywords are kept as Lean's module system requires. The definitions have
+    no proof fields, so they elaborate to the same terms in Challenge.lean
+    and in Erdos1208DistinctDistances/Statement.lean. F d n is an sInf over a
+    nonempty set (ℝ^d has n-point sets for every n), so it is not a junk
+    value; maxDistinctDistanceSubset P is an sSup of a set of naturals that
+    contains 0 and is bounded by P.card. =O[atTop] ignores small n; d = 0
+    and d = 1 are excluded, as upstream.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the Lean proof. Correctness rests on the Lean
+    kernel and the independent kernels run by Comparator. The statement was
+    approved by the human maintainer before proving. The mathematics is
+    classical; no new mathematics is claimed.
+
+alignment:
+  namespace: "Erdos1208"
+  statements:
+    - source: "For every d ≥ 2, F_d(n) = O(n^{1/d}) (the integer grid)"
+      lean: "Erdos1208.erdos_1208.upper_bound"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        (d : ℕ) (hd : 2 ≤ d) : (fun n => (F d n : ℝ)) =O[atTop]
+        fun n => (n : ℝ) ^ ((1 : ℝ) / (d : ℝ)), formal-conjectures'
+        statement verbatim.
+
+acknowledgements: >-
+  Mathlib. P. Erdős for the problem, and erdosproblems.com for the record
+  of the grid bound. The definitions and the statement are from
+  google-deepmind/formal-conjectures (Apache-2.0, copyright The Formal
+  Conjectures Authors), pull request 4258.
