@@ -9,9 +9,10 @@ where $F_d(n)$ is the least $m$ such that every set of $n$ points in $\mathbb R^
 points whose pairwise distances are all different. The statement is formal-conjectures'
 `Erdos1208.erdos_1208.upper_bound`, copied verbatim with its name and its definitions. The
 mathematics is classical: the integer grid is the example, as noted on
-[erdosproblems.com/1208](https://www.erdosproblems.com/1208). As far as we know, this is the
-first Lean proof of that formal-conjectures statement (search of 2026-12-18; rjwalters/lean-genius
-states the planar case of the bound as an axiom). [Erdős problem #1208](https://www.erdosproblems.com/1208)
+[erdosproblems.com/1208](https://www.erdosproblems.com/1208). This is not the
+first Lean proof of that statement: an earlier one, with the sharper planar bound, is in
+[ChironTheCentaur/formal-conjectures-proofs](https://github.com/ChironTheCentaur/formal-conjectures-proofs/commit/0c2fc23ceae63de99f167479f068189a5230a8f4) (14 December 2026, Palomar [PALOMAR-2026-12-18-000057](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000057&version=1)).
+The proof here was written independently. [Erdős problem #1208](https://www.erdosproblems.com/1208)
 itself, the order of growth of $F_d(n)$, remains open, and this entry does not address it.
 
 Submissions go through the form at https://submit.palomar-registry.org/.

@@ -16,8 +16,9 @@ project:
     distinct points of a distinct-distance subset S the squared distance is
     at most 2-to-1, so |S|(|S| − 1) ≤ 2(d·m² + 1). This gives
     F_d(n) ≤ 3d·m ≤ 6d·n^{1/d} for n ≥ 1. The result is classical (the
-    grid example recorded on erdosproblems.com/1208). As far as we know,
-    this is the first Lean proof of the formal-conjectures statement.
+    grid example recorded on erdosproblems.com/1208). An earlier, independent Lean
+    proof of the same statement is in ChironTheCentaur/formal-conjectures-proofs
+    (commit 0c2fc23, 14 December 2026; PALOMAR-2026-12-18-000057).
   authors:
     - "Tuna Ovul"
   license: "Apache-2.0"
@@ -89,11 +90,10 @@ related_formalizations:
     note: >-
       Treats the planar case d = 2: proves a counting lemma for
       distinct-distance sets and states the upper and lower bounds for
-      F_2(n) as axioms. No code from it is used here. As far as we know, no
-      Lean proof of formal-conjectures' erdos_1208.upper_bound existed
-      before this one: a search on 2026-12-18 of formal-conjectures main and
-      its open pull requests, the Palomar registry, plby/lean-proofs, Left to
-      Solve, and GitHub code and repository search found none.
+      F_2(n) as axioms. No code from it is used here. An earlier Lean proof of
+      formal-conjectures' erdos_1208.upper_bound exists in
+      ChironTheCentaur/formal-conjectures-proofs (commit 0c2fc23, 14 December
+      2026), which a search on 2026-12-18 missed.
   - id: "https://github.com/tunaovul/erdos1208-distinct-distances-lean"
     relationship: other
     note: >-
